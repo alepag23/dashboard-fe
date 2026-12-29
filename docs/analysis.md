@@ -1,0 +1,74 @@
+# Robotaxi fleet management: MVP analysis
+
+## Goal
+Let an operator see within seconds which vehicles need action.
+
+## Current state
+- Done: login, registration (with backend), empty `/dashboard` route.
+- Fleet data is mocked. The existing authentication contract does not change.
+
+## Users
+A single role in the MVP: authenticated **operator**. Admin role and permissions come later.
+
+## Features and acceptance criteria
+| Page | Route | Accepted when |
+|---|---|---|
+| Overview | `/dashboard` | shows counts by status and vehicles with alerts; each vehicle opens its detail page |
+| Vehicles | `/dashboard/vehicles` | searches by code or plate and filters by status; handles an empty list |
+| Detail | `/dashboard/vehicles/:id` | shows status, battery, zone, last update and alerts; handles an unknown id |
+
+All routes are protected by the existing guard, inside a shared layout. Every page has loading and error states.
+
+## Vehicle statuses
+`available`, `on_trip`, `charging`, `maintenance`, `offline`.
+
+## Data model
+```ts
+type VehicleStatus = 'available' | 'on_trip' | 'charging' | 'maintenance' | 'offline';
+
+interface Vehicle {
+  id: string;
+  code: string;        // e.g. RT-014
+  plate: string;
+  status: VehicleStatus;
+  battery: number;     // 0-100
+  zone: string;
+  updatedAt: string;   // ISO 8601
+  alerts: Alert[];
+}
+
+interface Alert {
+  id: string;
+  severity: 'warning' | 'critical';
+  message: string;
+  createdAt: string;
+}
+```
+
+## Rules
+- Battery below 20% and vehicle not charging: `warning` alert.
+- Battery below 10% and vehicle not charging: `critical` alert.
+- Vehicles with critical alerts are listed first.
+
+## Technical constraints
+- Angular 22, SCSS, pnpm, standalone components and signals.
+- `VehicleService` with a mock implementation (about 20 vehicles), replaceable with real APIs.
+- UI usable by keyboard; status is not conveyed by color alone.
+- Tests for rules, filters and service.
+- Code and UI text are in English.
+
+- Angular Material for components; Bootstrap only for grid and spacing utilities.
+- Navigation is a left sidebar, shown as a top bar or drawer on small screens.
+
+- Mobile first: base styles target small screens, enhanced with `min-width` breakpoints.
+- Acceptance: every page works at 360px width without page-level horizontal scrolling.
+
+## Out of MVP scope
+Real-time map, trips, remote driving, real telemetry, notifications, payments.
+
+## Work order
+1. Models and mock service
+2. Layout and routes
+3. Vehicle list
+4. Vehicle detail
+5. Overview

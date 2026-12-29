@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet: design draft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fff;--soft:#f3f6f8;--ink:#10242e;--muted:#52666f;--line:#dde5e9;--accent:#006b75;--mint:#d5f3ee;--warn:#855600;--crit:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:11px 18px;border-radius:999px;background:var(--soft)}
+nav a:hover{background:var(--mint)}
+main{max-width:1080px;margin:auto;padding:24px 16px}
+section{display:none}
+section:target,main:not(:has(:target)) #overview{display:block}
+h1{font-size:clamp(30px,5vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0 0 40px}
+h2{font-size:24px;font-weight:500;margin:48px 0 12px}
+.strip{display:flex;height:20px;gap:4px}
+.strip span{background:var(--c);border-radius:999px}
+.legend{display:flex;flex-wrap:wrap;gap:24px;padding:16px 0;margin:0;list-style:none}
+.legend li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+.scroll{overflow-x:auto;background:var(--soft);border-radius:24px;padding:8px 16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+tr:last-child td{border:0}
+th{color:var(--muted);font-weight:500}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.crit{color:var(--crit);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+input,select{font:inherit;padding:12px 20px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+dl{display:grid;grid-template-columns:90px 1fr;gap:16px;background:var(--soft);border-radius:24px;padding:20px;margin:24px 0 0}
+dt{color:var(--muted)}
+dd{margin:0}
+@media (min-width:768px){
+body{display:flex;min-height:100vh}
+nav{flex:0 0 220px;flex-direction:column;flex-wrap:nowrap;padding:24px 16px;border-right:1px solid var(--line);border-bottom:0}
+main{flex:1;min-width:0;padding:56px 32px}
+dl{grid-template-columns:180px 1fr;padding:32px}
+th,td{padding:16px 12px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Screens"><a href="#overview">Overview</a><a href="#vehicles">Veicoli</a><a href="#detail">Detail RT-014</a></nav>
+<main>
+<section id="overview">
+  <h1>20 vehicles, 2 need action</h1>
+  <div class="strip" aria-hidden="true">
+    <span style="flex:8;--c:#00a896"></span><span style="flex:6;--c:#006b75"></span><span style="flex:3;--c:#d99a00"></span><span style="flex:2;--c:#7a52b3"></span><span style="flex:1;--c:#7b8494"></span>
+  </div>
+  <ul class="legend">
+    <li style="--c:#00a896">8 available</li><li style="--c:#006b75">6 on trip</li><li style="--c:#d99a00">3 charging</li><li style="--c:#7a52b3">2 in maintenance</li><li style="--c:#7b8494">1 offline</li>
+  </ul>
+  <h2>Check now</h2>
+  <div class="scroll"><table>
+    <tr><th>Vehicle</th><th>Alert</th><th>Zone</th></tr>
+    <tr><td><a href="#detail">RT-014</a></td><td class="crit">Critical: battery 8%</td><td>City center</td></tr>
+    <tr><td><a href="#detail">RT-007</a></td><td class="warn">Warning: battery 17%</td><td>Harbor</td></tr>
+  </table></div>
+</section>
+<section id="vehicles">
+  <h1>Vehicles</h1>
+  <div class="filters">
+    <input type="search" aria-label="Search by code or plate" placeholder="Search code or plate">
+    <select aria-label="Filter by status"><option>All statuses</option><option>Available</option><option>On trip</option><option>Charging</option><option>Maintenance</option><option>Offline</option></select>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Code</th><th>Plate</th><th>Status</th><th>Battery</th><th>Zone</th></tr>
+    <tr><td><a href="#detail">RT-014</a></td><td>GA214KM</td><td>Available</td><td class="crit">8%</td><td>City center</td></tr>
+    <tr><td><a href="#detail">RT-007</a></td><td>GA107KM</td><td>On trip</td><td class="warn">17%</td><td>Harbor</td></tr>
+    <tr><td><a href="#detail">RT-002</a></td><td>GA102KM</td><td>Charging</td><td>54%</td><td>North depot</td></tr>
+  </table></div>
+</section>
+<section id="detail">
+  <p><a href="#vehicles">Back to vehicles</a></p>
+  <h1>RT-014</h1>
+  <p class="crit">Critical: battery 8%, the vehicle is not charging.</p>
+  <dl>
+    <dt>Plate</dt><dd>GA214KM</dd>
+    <dt>Status</dt><dd>Available</dd>
+    <dt>Battery</dt><dd><meter min="0" max="100" low="20" optimum="90" value="8">8%</meter> 8%</dd>
+    <dt>Zone</dt><dd>City center</dd>
+    <dt>Updated</dt><dd>2 minutes ago</dd>
+  </dl>
+</section>
+</main>
+</body>
+</html>
