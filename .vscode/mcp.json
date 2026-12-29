@@ -1,0 +1,13 @@
+{
+    "servers": {
+        "angular-cli": {
+            "command": "pnpm",
+            "args": [
+                "exec",
+                "ng",
+                "mcp",
+                "--read-only"
+            ]
+        }
+    }
+}
