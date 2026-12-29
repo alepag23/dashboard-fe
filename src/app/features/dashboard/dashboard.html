@@ -1,1 +1,50 @@
-<p>dashboard works!</p>
+<mat-sidenav-container class="fleet-layout">
+  <mat-sidenav
+    #navigationDrawer
+    class="fleet-sidenav"
+    [mode]="drawerMode()"
+    [opened]="drawerOpened()"
+  >
+    <div class="fleet-sidenav__brand" aria-label="Fleet">
+      <mat-icon aria-hidden="true">local_taxi</mat-icon>
+      <span>Fleet</span>
+    </div>
+
+    <nav class="fleet-sidenav__nav" aria-label="Fleet navigation">
+      <mat-nav-list>
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <mat-icon matListItemIcon aria-hidden="true">dashboard</mat-icon>
+          <span matListItemTitle>Overview</span>
+        </a>
+        <a mat-list-item routerLink="/dashboard/vehicles" routerLinkActive="active">
+          <mat-icon matListItemIcon aria-hidden="true">directions_car</mat-icon>
+          <span matListItemTitle>Vehicles</span>
+        </a>
+      </mat-nav-list>
+    </nav>
+
+    <button mat-button class="fleet-sidenav__logout" type="button" (click)="logout()">
+      <mat-icon aria-hidden="true">logout</mat-icon>
+      Logout
+    </button>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="fleet-toolbar">
+      <button
+        mat-icon-button
+        type="button"
+        class="fleet-toolbar__menu"
+        aria-label="Open navigation menu"
+        (click)="navigationDrawer.toggle()"
+      >
+        <mat-icon aria-hidden="true">menu</mat-icon>
+      </button>
+      <span>Fleet</span>
+    </mat-toolbar>
+
+    <main class="fleet-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
