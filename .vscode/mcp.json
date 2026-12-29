@@ -6,7 +6,7 @@
                 "exec",
                 "ng",
                 "mcp",
-                "--read-only"
+                //"--read-only"
             ]
         }
     }
