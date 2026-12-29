@@ -8,19 +8,16 @@
 
 html {
   height: 100%;
-  @include mat.theme((color: (primary: mat.$azure-palette,
+  @include mat.theme((color: (primary: mat.$cyan-palette,
         tertiary: mat.$blue-palette,
       ),
-      typography: Roboto,
+      typography: Figtree,
       density: 0,
     ));
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light dark;
+  color-scheme: light;
 
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
@@ -32,6 +29,59 @@ body {
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
+}
+
+:root {
+  --fleet-bg: #ffffff;
+  --fleet-surface: #f3f6f8;
+  --fleet-ink: #10242e;
+  --fleet-muted: #52666f;
+  --fleet-line: #dde5e9;
+  --fleet-accent: #006b75;
+  --fleet-accent-soft: #d5f3ee;
+
+  --fleet-status-available: #00a896;
+  --fleet-status-on-trip: #006b75;
+  --fleet-status-charging: #d99a00;
+  --fleet-status-maintenance: #7a52b3;
+  --fleet-status-offline: #7b8494;
+
+  --fleet-alert-warning: #855600;
+  --fleet-alert-warning-soft: #fff3d6;
+  --fleet-alert-critical: #b3261e;
+  --fleet-alert-critical-soft: #ffdad6;
+
+  --fleet-font-family: Figtree, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fleet-font-size-body: 1rem;
+  --fleet-font-size-title: clamp(1.875rem, 5vw, 3rem);
+
+  --fleet-space-1: 0.25rem;
+  --fleet-space-2: 0.5rem;
+  --fleet-space-3: 0.75rem;
+  --fleet-space-4: 1rem;
+  --fleet-space-5: 1.5rem;
+  --fleet-space-6: 2rem;
+
+  --fleet-radius-sm: 0.5rem;
+  --fleet-radius-md: 1rem;
+  --fleet-radius-pill: 999px;
+  --fleet-border-width: 1px;
+  --fleet-focus-width: 3px;
+  --fleet-focus-offset: 2px;
+  --fleet-focus: var(--fleet-accent);
+}
+
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: var(--fleet-focus-width) solid var(--fleet-focus);
+  outline-offset: var(--fleet-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* You can add global styles to this file, and also import other style files */
