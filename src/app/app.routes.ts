@@ -18,6 +18,21 @@ export const routes: Routes = [
         path: 'dashboard',
         loadComponent: () => import('./features/dashboard/dashboard').then(c => c.Dashboard),
         // canActivate: [authGuard],
+        children: [
+            {
+                path: '',
+                pathMatch: 'full',
+                loadComponent: () => import('./features/dashboard/dashboard-home').then(c => c.DashboardHome),
+            },
+            {
+                path: 'map',
+                loadComponent: () => import('./features/map/map').then(c => c.MapPage),
+            },
+            {
+                path: 'vehicles/:id',
+                loadComponent: () => import('./features/vehicle-detail/vehicle-detail').then(c => c.VehicleDetail),
+            },
+        ],
     },
     {
         path: '',

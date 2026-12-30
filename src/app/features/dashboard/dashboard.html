@@ -1,1 +1,31 @@
-<p>dashboard works!</p>
+<mat-sidenav-container class="dashboard-shell">
+  <mat-sidenav
+    class="dashboard-sidenav"
+    [mode]="sidenavMode()"
+    [opened]="sidenavOpened()"
+    [disableClose]="isDesktop()"
+    aria-label="Main navigation"
+  >
+    <a class="brand" routerLink="/dashboard" (click)="closeMobileNav()">Fleet dashboard</a>
+    <nav aria-label="Dashboard">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileNav()">
+        Overview
+      </a>
+      <a routerLink="/dashboard/map" routerLinkActive="active" (click)="closeMobileNav()">Map</a>
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="dashboard-content">
+    <header class="dashboard-topbar">
+      @if (!isDesktop()) {
+        <button matButton="tonal" type="button" aria-label="Open navigation" (click)="mobileNavOpen.set(true)">
+          Menu
+        </button>
+      }
+      <span>Fleet dashboard</span>
+    </header>
+    <main class="dashboard-main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
