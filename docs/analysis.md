@@ -16,6 +16,7 @@ A single role in the MVP: authenticated **operator**. Admin role and permissions
 | Overview | `/dashboard` | shows counts by status and vehicles with alerts; each vehicle opens its detail page |
 | Vehicles | `/dashboard/vehicles` | searches by code or plate and filters by status; handles an empty list |
 | Detail | `/dashboard/vehicles/:id` | shows status, battery, zone, last update and alerts; handles an unknown id |
+| Map | `/dashboard/map` | shows one labeled/status-identifiable marker per vehicle on an OpenStreetMap map; selecting a marker shows vehicle details and a link to its detail page; only on-trip vehicles move in simulated 3-second updates |
 
 All routes are protected by the existing guard, inside a shared layout. Every page has loading and error states.
 
@@ -33,6 +34,8 @@ interface Vehicle {
   status: VehicleStatus;
   battery: number;     // 0-100
   zone: string;
+  latitude: number;
+  longitude: number;
   updatedAt: string;   // ISO 8601
   alerts: Alert[];
 }
@@ -64,8 +67,11 @@ interface Alert {
 
 - Angular Material for components; Bootstrap only for grid and spacing utilities.
 - Navigation is a left sidebar, shown as a top bar or drawer on small screens.
+- The map uses Leaflet with OpenStreetMap tiles and visible attribution. Vehicle positions are simulated around one city; this is not live telemetry.
+- Position updates are held in the vehicle SignalStore. The map updates existing markers, and stops its update subscription and destroys its Leaflet map when the page is left.
 
 - Mobile first: base styles target small screens, enhanced with `min-width` breakpoints.
+- Acceptance: every page works at 360px width without page-level horizontal scrolling, including the map page.
 - Acceptance: every page works at 360px width without page-level horizontal scrolling.
 - Updated time shows relative text and the exact date in a `<time>` element.
 - Unknown vehicle IDs show “Vehicle not found” and a link to the vehicle list.
@@ -74,9 +80,15 @@ interface Alert {
 - Vehicle search filters while typing.
 
 ## Out of MVP scope
-Real-time map, trips, remote driving, real telemetry, notifications, payments.
+Real vehicle telemetry, trips, remote driving, notifications, payments.
 
 ## Work order
+1. Models and mock service
+2. Layout and routes
+3. Vehicle list
+4. Vehicle detail
+5. Overview
+6. Map with simulated positions
 1. Models, mock service and vehicle SignalStore
 2. Design tokens
 3. Layout and routes

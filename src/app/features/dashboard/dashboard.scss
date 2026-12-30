@@ -1,96 +1,66 @@
-:host {
+.dashboard-shell {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.dashboard-sidenav {
+  width: 15rem;
+  padding: 1.25rem 1rem;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
+.brand {
   display: block;
-  height: 100%;
+  margin: 0.5rem 0 1.5rem;
+  color: var(--mat-sys-on-surface);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.fleet-layout {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--fleet-bg);
+nav {
+  display: grid;
+  gap: 0.5rem;
 }
 
-.fleet-layout mat-sidenav-content {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
+nav a {
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.fleet-sidenav {
-  height: 100vh;
-  height: 100dvh;
-  width: min(16rem, 82vw);
-  border-right: 1px solid var(--fleet-line);
-  background: var(--fleet-surface);
-  padding: 0;
-}
-
-.fleet-sidenav__content {
-  height: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  padding: var(--fleet-space-4);
-}
-
-.fleet-sidenav__brand {
   min-height: 44px;
-  display: flex;
   align-items: center;
-  gap: var(--fleet-space-2);
-  padding: 0 var(--fleet-space-2);
-  font-size: 1.25rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  color: var(--mat-sys-on-surface);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.dashboard-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dashboard-topbar {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
   font-weight: 600;
 }
 
-.fleet-sidenav__nav {
-  margin-top: var(--fleet-space-4);
-}
-
-.fleet-sidenav__nav a.active {
-  background: var(--fleet-accent-soft);
-  color: var(--fleet-accent);
-}
-
-.fleet-sidenav__logout {
-  margin-top: auto;
-  min-height: 44px;
-  justify-content: flex-start;
-  width: 100%;
-}
-
-.fleet-toolbar {
-  min-height: 56px;
-  background: var(--fleet-bg);
-  border-bottom: 1px solid var(--fleet-line);
-}
-
-.fleet-content {
-  flex: 1 1 auto;
-  min-width: 0;
+.dashboard-main {
+  display: flex;
   min-height: 0;
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: var(--fleet-space-5) var(--fleet-space-4);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-@media (min-width: 768px) {
-  .fleet-toolbar {
-    display: none;
-  }
-
-  .fleet-sidenav {
-    width: 220px;
-  }
-
-  .fleet-content {
-    padding: 56px 32px;
-  }
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1rem;
 }

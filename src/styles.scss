@@ -5,6 +5,7 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 @use 'bootstrap/scss/bootstrap';
+@import 'leaflet/dist/leaflet.css';
 
 html {
   height: 100%;
@@ -31,57 +32,88 @@ body {
   height: 100%;
 }
 
-:root {
-  --fleet-bg: #ffffff;
-  --fleet-surface: #f3f6f8;
-  --fleet-ink: #10242e;
-  --fleet-muted: #52666f;
-  --fleet-line: #dde5e9;
-  --fleet-accent: #006b75;
-  --fleet-accent-soft: #d5f3ee;
-
-  --fleet-status-available: #00a896;
-  --fleet-status-on-trip: #006b75;
-  --fleet-status-charging: #d99a00;
-  --fleet-status-maintenance: #7a52b3;
-  --fleet-status-offline: #7b8494;
-
-  --fleet-alert-warning: #855600;
-  --fleet-alert-warning-soft: #fff3d6;
-  --fleet-alert-critical: #b3261e;
-  --fleet-alert-critical-soft: #ffdad6;
-
-  --fleet-font-family: Figtree, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --fleet-font-size-body: 1rem;
-  --fleet-font-size-title: clamp(1.875rem, 5vw, 3rem);
-
-  --fleet-space-1: 0.25rem;
-  --fleet-space-2: 0.5rem;
-  --fleet-space-3: 0.75rem;
-  --fleet-space-4: 1rem;
-  --fleet-space-5: 1.5rem;
-  --fleet-space-6: 2rem;
-
-  --fleet-radius-sm: 0.5rem;
-  --fleet-radius-md: 1rem;
-  --fleet-radius-pill: 999px;
-  --fleet-border-width: 1px;
-  --fleet-focus-width: 3px;
-  --fleet-focus-offset: 2px;
-  --fleet-focus: var(--fleet-accent);
+app-map-page .leaflet-tile-pane {
+  filter: saturate(0.72) brightness(1.08);
 }
 
-:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
-  outline: var(--fleet-focus-width) solid var(--fleet-focus);
-  outline-offset: var(--fleet-focus-offset);
+app-map-page .vehicle-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-  }
+.vehicle-map-marker__pin {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  color: #fff;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 38%);
+}
+
+.vehicle-map-marker__pin--available {
+  background: #16834a;
+}
+
+.vehicle-map-marker__pin--on-trip {
+  background: #1769aa;
+}
+
+.vehicle-map-marker__pin--charging {
+  background: #b66b00;
+}
+
+.vehicle-map-marker__pin--maintenance {
+  background: #7044a5;
+}
+
+.vehicle-map-marker__pin--offline {
+  background: #59636e;
+}
+
+.vehicle-map-marker__car {
+  width: 19px;
+  height: 19px;
+  transform: rotate(45deg);
+}
+
+.vehicle-map-marker__badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #10242e;
+  color: #fff;
+  font: 700 9px/1 Roboto, sans-serif;
+  transform: rotate(45deg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+
+app-map-page .leaflet-marker-icon {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.vehicle-map-popup p {
+  margin: 0.375rem 0;
+}
+
+.vehicle-map-popup a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #006b75;
 }
 
 /* You can add global styles to this file, and also import other style files */
