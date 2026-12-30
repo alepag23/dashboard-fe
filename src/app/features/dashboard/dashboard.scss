@@ -26,6 +26,12 @@
   width: min(16rem, 82vw);
   border-right: 1px solid var(--fleet-line);
   background: var(--fleet-surface);
+  padding: 0;
+}
+
+.fleet-sidenav__content {
+  height: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   padding: var(--fleet-space-4);
@@ -54,6 +60,7 @@
   margin-top: auto;
   min-height: 44px;
   justify-content: flex-start;
+  width: 100%;
 }
 
 .fleet-toolbar {
