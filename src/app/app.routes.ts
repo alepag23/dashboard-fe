@@ -17,7 +17,26 @@ export const routes: Routes = [
     {
         path: 'dashboard',
         loadComponent: () => import('./features/dashboard/dashboard').then(c => c.Dashboard),
-        // canActivate: [authGuard],
+        canActivate: [authGuard],
+        children: [
+            {
+                path: '',
+                pathMatch: 'full',
+                loadComponent: () => import('./features/dashboard/pages/overview/overview').then(c => c.Overview),
+                title: 'Fleet overview',
+            },
+            {
+                path: 'vehicles',
+                pathMatch: 'full',
+                loadComponent: () => import('./features/dashboard/pages/vehicles/vehicles').then(c => c.Vehicles),
+                title: 'Fleet vehicles',
+            },
+            {
+                path: 'vehicles/:id',
+                loadComponent: () => import('./features/dashboard/pages/vehicle-detail/vehicle-detail').then(c => c.VehicleDetail),
+                title: 'Vehicle detail',
+            },
+        ],
     },
     {
         path: '',

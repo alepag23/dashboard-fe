@@ -5,12 +5,12 @@ import { AuthStore } from '../../core/stores/auth-store';
 import { LoginReq } from '../../shared/models/auth-model';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-
+import { RouterLink } from '@angular/router';
 
 
 @Component({
   selector: 'app-login',
-  imports: [MatFormFieldModule, MatInputModule, FormField, FormRoot, MatButtonModule],
+  imports: [MatFormFieldModule, MatInputModule, FormField, FormRoot, MatButtonModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })

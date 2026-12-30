@@ -11,3 +11,10 @@
 - Mobile first: write base styles for small screens and add `min-width` media queries only. Use Bootstrap's mobile-first grid (`col-12 col-md-6`).
 - On mobile the sidenav is a closed drawer (`mode="over"`) with a menu button; on larger screens it stays open (`mode="side"`).
 - Touch targets are at least 44px. Check every page at 360px width.
+
+## Code documentation
+- Add a `/** ... */` comment above methods that are necessarily long or have non-obvious logic (business rules, complex filtering, async flows).
+- The comment explains what the method does and why it exists; do not repeat the code line by line.
+- Do not comment self-explanatory methods.
+- Prefer splitting a long method into smaller ones when that improves readability.
+- Write comments in English and update them when the code changes.

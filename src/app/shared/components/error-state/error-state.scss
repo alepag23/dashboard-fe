@@ -1,0 +1,10 @@
+.error-state {
+  min-height: 8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fleet-space-3);
+  text-align: center;
+  color: var(--fleet-alert-critical);
+}

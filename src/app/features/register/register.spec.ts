@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Register } from './register';
 import { AuthStore } from '../../core/stores/auth-store';
+import { provideRouter } from '@angular/router';
 
 describe('Register', () => {
   let component: Register;
@@ -14,7 +15,8 @@ describe('Register', () => {
     await TestBed.configureTestingModule({
       imports: [Register],
       providers: [
-        { provide: AuthStore, useValue: mockAuthStore }
+        { provide: AuthStore, useValue: mockAuthStore },
+        provideRouter([]),
       ]
     }).compileComponents();
     fixture = TestBed.createComponent(Register);
@@ -42,6 +44,13 @@ describe('Register', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should link existing users to login', () => {
+    const link = element.querySelector('a[routerLink="/login"]');
+
+    expect(link?.textContent?.trim()).toBe('Already have an account? Log in');
+    expect(link?.getAttribute('href')).toBe('/login');
   });
 
   it('should initialize form as invalid and submit disabled', () => {
