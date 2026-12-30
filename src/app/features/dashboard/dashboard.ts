@@ -4,7 +4,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
-import { MatSidenavModule, MatDrawerMode } from '@angular/material/sidenav';
+import { MatDrawerMode, MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
@@ -38,6 +38,12 @@ export class Dashboard {
     () => this.isMobile() ? 'over' : 'side',
   );
   protected readonly drawerOpened = computed(() => !this.isMobile());
+
+  closeNavigationOnMobile(drawer: MatSidenav): void {
+    if (this.isMobile() && drawer.opened) {
+      drawer.close();
+    }
+  }
 
   logout(): void {
     this.authStore.logout();

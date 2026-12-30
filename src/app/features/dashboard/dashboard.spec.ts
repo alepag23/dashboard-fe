@@ -61,4 +61,23 @@ describe('Dashboard', () => {
 
     expect(authStore.logout).toHaveBeenCalledOnce();
   });
+
+  it('closes the mobile navigation when a route link is selected', () => {
+    const drawer = fixture.debugElement.query(By.directive(MatSidenav)).componentInstance as MatSidenav;
+    const closeSpy = vi.spyOn(drawer, 'close');
+    drawer.open();
+    fixture.detectChanges();
+
+    component.closeNavigationOnMobile(drawer);
+
+    expect(closeSpy).toHaveBeenCalledOnce();
+  });
+
+  it('provides a dedicated scroll region for main content', () => {
+    const content = fixture.nativeElement.querySelector('.fleet-content');
+    const sidenavContent = fixture.nativeElement.querySelector('mat-sidenav-content');
+
+    expect(content).toBeTruthy();
+    expect(sidenavContent).toBeTruthy();
+  });
 });

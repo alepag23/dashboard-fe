@@ -1,1 +1,8 @@
-<h1>Vehicle {{ vehicleId() }}</h1>
+<section class="vehicle-detail-page" aria-labelledby="vehicle-detail-title">
+  <a matButton="text" class="vehicle-detail-page__back" routerLink="/dashboard/vehicles">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon>
+    Back to vehicles
+  </a>
+
+  <h1 id="vehicle-detail-title">Vehicle {{ vehicleId() }}</h1>
+</section>

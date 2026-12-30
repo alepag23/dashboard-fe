@@ -1,10 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-vehicle-detail',
+  imports: [MatButtonModule, MatIconModule, RouterLink],
   templateUrl: './vehicle-detail.html',
   styleUrl: './vehicle-detail.scss',
 })

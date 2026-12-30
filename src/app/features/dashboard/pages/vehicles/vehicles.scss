@@ -1,3 +1,148 @@
 :host {
   display: block;
+  min-width: 0;
+}
+
+.vehicles-page {
+  min-width: 0;
+}
+
+.vehicles-page h1 {
+  margin: 0 0 var(--fleet-space-5);
+  font-size: var(--fleet-font-size-title);
+  line-height: 1.1;
+}
+
+.vehicle-filters {
+  margin-bottom: var(--fleet-space-4);
+}
+
+.vehicle-filters__search,
+.vehicle-filters__status {
+  width: 100%;
+  min-width: 0;
+}
+
+.vehicle-empty {
+  border: 1px solid var(--fleet-line);
+  border-radius: var(--fleet-radius-md);
+  padding: var(--fleet-space-5);
+  text-align: center;
+  background: var(--fleet-surface);
+}
+
+.vehicle-empty p {
+  margin: 0 0 var(--fleet-space-3);
+}
+
+.vehicle-table-wrap {
+  min-width: 0;
+  width: 100%;
+}
+
+.vehicle-card {
+  border: 1px solid var(--fleet-line);
+  border-radius: var(--fleet-radius-md);
+  margin-bottom: var(--fleet-space-3);
+  padding: var(--fleet-space-4);
+  background: var(--fleet-surface);
+}
+
+.vehicle-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fleet-space-3);
+  min-width: 0;
+  margin-bottom: var(--fleet-space-3);
+  font-weight: 700;
+}
+
+.vehicle-card__details {
+  display: grid;
+  gap: var(--fleet-space-2);
+  margin: 0;
+}
+
+.vehicle-card__details div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
+  min-width: 0;
+}
+
+.vehicle-card__details dt {
+  color: var(--fleet-muted);
+  font-size: 0.875rem;
+}
+
+.vehicle-card__details dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.vehicle-table {
+  width: 100%;
+  margin: 0;
+  background: var(--fleet-bg);
+  table-layout: auto;
+}
+
+.vehicle-table th,
+.vehicle-table td {
+  min-width: 0;
+  padding: var(--fleet-space-3);
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--fleet-line);
+}
+
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  width: fit-content;
+  padding: 0 var(--fleet-space-2);
+  border: 1px solid var(--fleet-line);
+  border-radius: var(--fleet-radius-pill);
+  font-weight: 600;
+}
+
+.status-label[data-status="available"] {
+  border-color: var(--fleet-status-available);
+}
+
+.status-label[data-status="on_trip"] {
+  border-color: var(--fleet-status-on-trip);
+}
+
+.status-label[data-status="charging"] {
+  border-color: var(--fleet-status-charging);
+}
+
+.status-label[data-status="maintenance"] {
+  border-color: var(--fleet-status-maintenance);
+}
+
+.status-label[data-status="offline"] {
+  border-color: var(--fleet-status-offline);
+}
+
+.alert-warning {
+  color: var(--fleet-alert-warning);
+  font-weight: 700;
+}
+
+.alert-critical {
+  color: var(--fleet-alert-critical);
+  font-weight: 700;
+}
+
+.battery-alert {
+  display: block;
+  color: var(--fleet-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
 }
