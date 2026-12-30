@@ -9,6 +9,8 @@ import { LoadingState } from '../../../../shared/components/loading-state/loadin
 import { ErrorState } from '../../../../shared/components/error-state/error-state';
 import { Vehicle } from '../../../../shared/models/vehicle-model';
 
+type VehicleLoadStatus = 'idle' | 'loading' | 'loaded' | 'error';
+
 @Component({
   selector: 'app-vehicle-detail',
   imports: [MatButtonModule, MatIconModule, RouterLink, LoadingState, ErrorState],
@@ -19,6 +21,9 @@ export class VehicleDetail implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly vehicleStore = inject(VehicleStore);
+  protected readonly loadStatus = this.vehicleStore.status as () => VehicleLoadStatus;
+  protected readonly selectedVehicle = this.vehicleStore.selectedVehicle as () => Vehicle | undefined;
+  protected readonly errorMessage = this.vehicleStore.error as () => string | null;
   protected readonly vehicleId = toSignal(
     this.route.paramMap.pipe(map(params => params.get('id') ?? '')),
     { initialValue: '' },

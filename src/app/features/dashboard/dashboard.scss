@@ -1,66 +1,98 @@
-.dashboard-shell {
+.fleet-layout {
   height: 100dvh;
   overflow: hidden;
 }
 
-.dashboard-sidenav {
-  width: 15rem;
-  padding: 1.25rem 1rem;
-  border-right: 1px solid var(--mat-sys-outline-variant);
+.fleet-sidenav {
+  width: min(17rem, 85vw);
+  border-right: 1px solid #e5e9ed;
+  background: #fff;
 }
 
-.brand {
-  display: block;
-  margin: 0.5rem 0 1.5rem;
-  color: var(--mat-sys-on-surface);
-  font-size: 1.125rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-nav {
-  display: grid;
-  gap: 0.5rem;
-}
-
-nav a {
+.fleet-sidenav__content {
   display: flex;
-  min-height: 44px;
-  align-items: center;
-  padding: 0.5rem 0.875rem;
-  border-radius: 0.75rem;
-  color: var(--mat-sys-on-surface);
-  text-decoration: none;
-}
-
-nav a:hover,
-nav a.active {
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
-}
-
-.dashboard-content {
-  display: flex;
-  min-width: 0;
+  height: 100%;
   flex-direction: column;
-  overflow: hidden;
+  padding: 1rem;
 }
 
-.dashboard-topbar {
+.fleet-sidenav__brand {
   display: flex;
-  min-height: 64px;
+  min-height: 48px;
   align-items: center;
-  gap: 1rem;
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  gap: 0.75rem;
+  padding: 0.5rem;
+  color: var(--mat-sys-on-surface);
+  font-size: 1.375rem;
   font-weight: 600;
+  letter-spacing: -0.04em;
 }
 
-.dashboard-main {
+.fleet-sidenav__brand mat-icon {
+  color: var(--mat-sys-primary);
+}
+
+.fleet-sidenav__nav {
+  margin-top: 1rem;
+}
+
+.fleet-sidenav__nav mat-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fleet-sidenav__nav a {
+  min-height: 48px;
+  border-radius: 999px;
+}
+
+.fleet-sidenav__nav a.active {
+  background: #edf5ff;
+  color: #0b57c9;
+}
+
+.fleet-sidenav__logout {
+  min-height: 48px;
+  margin-top: auto;
+}
+
+mat-sidenav-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.fleet-toolbar {
+  flex: 0 0 auto;
+  height: 64px;
+  border-bottom: 1px solid #e5e9ed;
+  background: #fff;
+  color: var(--mat-sys-on-surface);
+}
+
+.fleet-toolbar__menu {
+  margin-right: 0.5rem;
+}
+
+.fleet-content {
   display: flex;
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  overflow: hidden;
+  overflow: auto;
   padding: 1rem;
+}
+
+.fleet-content:has(app-map-page) {
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .fleet-sidenav {
+    width: 15rem;
+  }
+
+  .fleet-toolbar__menu {
+    display: none;
+  }
 }

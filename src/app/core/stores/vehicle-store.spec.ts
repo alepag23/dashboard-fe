@@ -7,37 +7,62 @@ describe('VehicleStore', () => {
     vi.useRealTimers();
   });
 
-  it('loads the fleet and starts and stops its position subscription', async () => {
+  it('loads the fleet and exposes critical alerts before warnings', () => {
+    TestBed.configureTestingModule({ providers: [VehicleStore] });
+    const store = TestBed.inject(VehicleStore);
+
+    expect(store.status()).toBe('loaded');
+    expect(store.vehicles()).toHaveLength(20);
+    expect(store.vehiclesNeedingAction().map(({ code }) => code)).toEqual(['RT-014', 'RT-007']);
+  });
+
+  it('loads a selected vehicle and represents unknown IDs as not found', () => {
+    TestBed.configureTestingModule({ providers: [VehicleStore] });
+    const store = TestBed.inject(VehicleStore);
+
+    store.loadVehicle('RT-014');
+    expect(store.selectedVehicle()?.code).toBe('RT-014');
+
+    store.loadVehicle('unknown');
+    expect(store.selectedVehicle()).toBeUndefined();
+    expect(store.status()).toBe('loaded');
+  });
+
+  it('starts and stops simulated position updates', async () => {
     TestBed.configureTestingModule({ providers: [VehicleStore] });
     const store = TestBed.inject(VehicleStore);
     const initialVehicles = store.vehicles();
 
-    expect(initialVehicles).toHaveLength(20);
-
     vi.useFakeTimers();
     store.startPositionUpdates();
     await vi.advanceTimersByTimeAsync(3000);
-    const movedVehicles = store.vehicles();
-    expect(movedVehicles.some((vehicle, index) =>
+    expect(store.vehicles().some((vehicle, index) =>
       vehicle.latitude !== initialVehicles[index].latitude,
     )).toBe(true);
 
     store.stopPositionUpdates();
-    const positionAfterStop = store.vehicles().map(({ latitude }) => latitude);
+    const positionsAfterStop = store.vehicles().map(({ latitude }) => latitude);
     await vi.advanceTimersByTimeAsync(6000);
-    expect(store.vehicles().map(({ latitude }) => latitude)).toEqual(positionAfterStop);
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
+    expect(store.vehicles().map(({ latitude }) => latitude)).toEqual(positionsAfterStop);
   });
 
-  it('loads vehicles and exposes critical alerts first', async () => {
+  it('applies each timer update to the latest store positions after a reload', async () => {
+    TestBed.configureTestingModule({ providers: [VehicleStore] });
     const store = TestBed.inject(VehicleStore);
+    const originalOnTrip = store.vehicles().find(({ id }) => id === 'RT-002');
+
+    vi.useFakeTimers();
+    store.startPositionUpdates();
+    await vi.advanceTimersByTimeAsync(3000);
+    const firstUpdatedPosition = store.vehicles().find(({ id }) => id === 'RT-002');
+    expect(firstUpdatedPosition?.latitude).not.toBe(originalOnTrip?.latitude);
 
     store.loadVehicles();
-    await new Promise(resolve => setTimeout(resolve, 350));
+    const reloadedVehicle = store.vehicles().find(({ id }) => id === 'RT-002');
+    expect(reloadedVehicle?.latitude).toBe(originalOnTrip?.latitude);
+    await vi.advanceTimersByTimeAsync(3000);
 
-    expect(store.status()).toBe('loaded');
-    expect(store.vehicles()).toHaveLength(20);
-    expect(store.vehiclesNeedingAction().map(vehicle => vehicle.code)).toEqual(['RT-014', 'RT-007']);
+    const vehicleAfterNextTick = store.vehicles().find(({ id }) => id === 'RT-002');
+    expect(vehicleAfterNextTick?.latitude).toBeCloseTo(originalOnTrip!.latitude - 0.00024);
   });
 });

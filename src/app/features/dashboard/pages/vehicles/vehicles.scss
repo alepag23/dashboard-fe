@@ -7,14 +7,36 @@
   min-width: 0;
 }
 
-.vehicles-page h1 {
-  margin: 0 0 var(--fleet-space-5);
-  font-size: var(--fleet-font-size-title);
+.vehicles-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.vehicles-header h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
   line-height: 1.1;
 }
 
+.vehicles-header p {
+  margin: 0.5rem 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.vehicle-count {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875rem;
+}
+
 .vehicle-filters {
-  margin-bottom: var(--fleet-space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .vehicle-filters__search,
@@ -24,125 +46,151 @@
 }
 
 .vehicle-empty {
-  border: 1px solid var(--fleet-line);
-  border-radius: var(--fleet-radius-md);
-  padding: var(--fleet-space-5);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 1rem;
+  padding: 1.5rem;
   text-align: center;
-  background: var(--fleet-surface);
+  background: var(--mat-sys-surface-container-low);
 }
 
 .vehicle-empty p {
-  margin: 0 0 var(--fleet-space-3);
+  margin: 0 0 0.75rem;
 }
 
 .vehicle-table-wrap {
   min-width: 0;
   width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 1rem;
+  background: var(--mat-sys-surface-container-low);
 }
 
-.vehicle-card {
-  border: 1px solid var(--fleet-line);
-  border-radius: var(--fleet-radius-md);
-  margin-bottom: var(--fleet-space-3);
-  padding: var(--fleet-space-4);
-  background: var(--fleet-surface);
-}
-
-.vehicle-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--fleet-space-3);
-  min-width: 0;
-  margin-bottom: var(--fleet-space-3);
-  font-weight: 700;
-}
-
-.vehicle-card__details {
-  display: grid;
-  gap: var(--fleet-space-2);
-  margin: 0;
-}
-
-.vehicle-card__details div {
-  display: grid;
-  grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
-  min-width: 0;
-}
-
-.vehicle-card__details dt {
-  color: var(--fleet-muted);
-  font-size: 0.875rem;
-}
-
-.vehicle-card__details dd {
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
+.vehicle-table-wrap:focus-visible {
+  outline: 3px solid var(--mat-sys-primary);
+  outline-offset: 3px;
 }
 
 .vehicle-table {
   width: 100%;
-  margin: 0;
-  background: var(--fleet-bg);
-  table-layout: auto;
+  min-width: 42rem;
+  border-spacing: 0;
+  background: transparent;
 }
 
 .vehicle-table th,
 .vehicle-table td {
   min-width: 0;
-  padding: var(--fleet-space-3);
+  padding: 0.875rem 1rem;
   overflow-wrap: anywhere;
-  border-bottom: 1px solid var(--fleet-line);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  text-align: left;
 }
 
-.status-label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  width: fit-content;
-  padding: 0 var(--fleet-space-2);
-  border: 1px solid var(--fleet-line);
-  border-radius: var(--fleet-radius-pill);
+.vehicle-table th.mat-column-status {
+  text-align: center;
+}
+
+.vehicle-table th {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.status-label[data-status="available"] {
-  border-color: var(--fleet-status-available);
+.vehicle-table tr:last-child td {
+  border-bottom: 0;
 }
 
-.status-label[data-status="on_trip"] {
-  border-color: var(--fleet-status-on-trip);
+.vehicle-table tr.mat-mdc-row {
+  cursor: pointer;
 }
 
-.status-label[data-status="charging"] {
-  border-color: var(--fleet-status-charging);
+.vehicle-table tr.mat-mdc-row:hover,
+.vehicle-table tr.mat-mdc-row:focus-within {
+  background-color: var(--mat-sys-surface-container-high);
 }
 
-.status-label[data-status="maintenance"] {
-  border-color: var(--fleet-status-maintenance);
+.vehicle-code {
+  font-weight: 600;
 }
 
-.status-label[data-status="offline"] {
-  border-color: var(--fleet-status-offline);
+.vehicle-code a {
+  border-radius: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vehicle-code a:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 3px;
+}
+
+.vehicle-table td.mat-column-status {
+  vertical-align: middle;
+}
+
+.status-badge-cell {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 120px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.status-badge--available {
+  background-color: #16834a;
+}
+
+.status-badge--on_trip {
+  background-color: #1769aa;
+}
+
+.status-badge--charging {
+  background-color: #855600;
+}
+
+.status-badge--maintenance {
+  background-color: #7044a5;
+}
+
+.status-badge--offline {
+  background-color: #59636e;
 }
 
 .alert-warning {
-  color: var(--fleet-alert-warning);
+  color: #855600;
   font-weight: 700;
 }
 
 .alert-critical {
-  color: var(--fleet-alert-critical);
+  color: #b3261e;
   font-weight: 700;
 }
 
 .battery-alert {
   display: block;
-  color: var(--fleet-muted);
+  color: var(--mat-sys-on-surface-variant);
   font-size: 0.75rem;
   font-weight: 600;
 }
 
 @media (min-width: 768px) {
+  .vehicle-filters {
+    grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+  }
 }

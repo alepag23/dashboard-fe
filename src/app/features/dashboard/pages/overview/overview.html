@@ -1,6 +1,4 @@
 <section class="overview-page" aria-labelledby="overview-title">
-  <h1 id="overview-title">Fleet overview</h1>
-
   @if (vehicleStore.status() === 'loading' || vehicleStore.status() === 'idle') {
     <app-loading-state message="Loading vehicles..." />
   } @else if (vehicleStore.status() === 'error') {
@@ -9,17 +7,18 @@
       (retry)="retry()"
     />
   } @else {
-    <div class="overview-summary" aria-label="Fleet summary">
-      <p class="overview-summary__total">
-        <strong>{{ vehicleStore.vehicles().length }}</strong> vehicles
-      </p>
-      <p class="overview-summary__action">
-        <strong>{{ vehiclesNeedingAction().length }}</strong>
-        {{ vehiclesNeedingAction().length === 1 ? 'needs' : 'need' }} action
-      </p>
-    </div>
+    <header class="overview-header">
+      <p class="overview-header__eyebrow">Fleet operations</p>
+      <div class="overview-header__title-row">
+        <h1 id="overview-title">{{ vehicleStore.vehicles().length }} vehicles</h1>
+        <p class="overview-header__action" [attr.aria-label]="vehiclesNeedingAction().length + ' vehicles need action'">
+          <span>{{ vehiclesNeedingAction().length }}</span>
+          {{ vehiclesNeedingAction().length === 1 ? 'needs' : 'need' }} action
+        </p>
+      </div>
+    </header>
 
-    <div class="status-strip" aria-hidden="true">
+    <div class="status-strip" aria-label="Fleet status distribution">
       @if (vehicleStore.vehicles().length > 0) {
         <span class="status-strip__available" [style.flex]="statusCounts().available"></span>
         <span class="status-strip__on-trip" [style.flex]="statusCounts().on_trip"></span>

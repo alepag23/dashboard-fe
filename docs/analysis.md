@@ -32,19 +32,17 @@ interface Vehicle {
   code: string;        // e.g. RT-014
   plate: string;
   status: VehicleStatus;
-  battery: number;     // 0-100
+  batteryLevel: number; // 0-100
   zone: string;
   latitude: number;
   longitude: number;
   updatedAt: string;   // ISO 8601
-  alerts: Alert[];
+  alert: Alert | null;
 }
 
 interface Alert {
-  id: string;
   severity: 'warning' | 'critical';
   message: string;
-  createdAt: string;
 }
 ```
 
@@ -59,7 +57,7 @@ interface Alert {
 
 ## Technical constraints
 - Angular 22, SCSS, pnpm, standalone components and signals.
-- `VehicleService` uses in-memory mock data and returns Observables with a small delay. Keep method signatures suitable for a later `HttpClient` implementation.
+- `VehicleService` uses in-memory mock data and returns Observables. Keep method signatures suitable for a later `HttpClient` implementation.
 - Use NgRx SignalStore for vehicle state, following the existing auth store.
 - UI usable by keyboard; status is not conveyed by color alone.
 - Tests for rules, filters and service.

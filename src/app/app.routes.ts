@@ -22,17 +22,12 @@ export const routes: Routes = [
             {
                 path: '',
                 pathMatch: 'full',
-                loadComponent: () => import('./features/dashboard/dashboard-home').then(c => c.DashboardHome),
+                loadComponent: () => import('./features/dashboard/pages/overview/overview').then(c => c.Overview),
+                title: 'Fleet overview',
             },
             {
                 path: 'map',
                 loadComponent: () => import('./features/map/map').then(c => c.MapPage),
-            },
-            {
-                path: 'vehicles/:id',
-                loadComponent: () => import('./features/vehicle-detail/vehicle-detail').then(c => c.VehicleDetail),
-                loadComponent: () => import('./features/dashboard/pages/overview/overview').then(c => c.Overview),
-                title: 'Fleet overview',
             },
             {
                 path: 'vehicles',

@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { VehicleStore } from '../../core/stores/vehicle-store';
-import { VEHICLE_STATUS_LABELS } from '../../shared/models/vehicle-model';
+import { VehicleStatus, VEHICLE_STATUS_LABELS } from '../../shared/models/vehicle-model';
 
 @Component({
   selector: 'app-vehicle-detail',
@@ -20,5 +20,7 @@ export class VehicleDetail {
   protected readonly vehicle = computed(() =>
     this.vehicleStore.vehicles().find(({ id }) => id === this.vehicleId()),
   );
-  protected readonly statusLabels = VEHICLE_STATUS_LABELS;
+  protected statusLabel(status: VehicleStatus): string {
+    return VEHICLE_STATUS_LABELS[status];
+  }
 }

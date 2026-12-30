@@ -5,19 +5,17 @@ export interface Vehicle {
   code: string;
   plate: string;
   status: VehicleStatus;
-  battery: number;
+  batteryLevel: number;
   zone: string;
   latitude: number;
   longitude: number;
   updatedAt: string;
-  alerts: Alert[];
+  alert: Alert | null;
 }
 
 export interface Alert {
-  id: string;
   severity: 'warning' | 'critical';
   message: string;
-  createdAt: string;
 }
 
 export const VEHICLE_STATUS_LABELS: Record<VehicleStatus, string> = {

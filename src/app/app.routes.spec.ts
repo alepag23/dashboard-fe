@@ -11,7 +11,7 @@ describe('app routes', () => {
       loadableRoutes.map(route => route.loadComponent!()),
     );
 
-    expect(components).toHaveLength(7);
+    expect(components).toHaveLength(8);
     expect(components.every(Boolean)).toBe(true);
   });
 });

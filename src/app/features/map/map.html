@@ -6,7 +6,7 @@
     </div>
   </div>
   <div class="map-canvas">
-    <div #map class="fleet-map" role="application" aria-label="Vehicle locations on the map"></div>
+    <app-vehicle-map [vehicles]="vehicleCount()" />
     <aside class="map-legend" aria-label="Vehicle status legend">
       <ul>
         <li><span class="map-legend__swatch map-legend__swatch--available">A</span>Available</li>

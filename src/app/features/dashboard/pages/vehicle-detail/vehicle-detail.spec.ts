@@ -21,6 +21,8 @@ describe('VehicleDetail', () => {
     status: 'available',
     batteryLevel: 8,
     zone: 'West Hub',
+    latitude: 45.4642,
+    longitude: 9.19,
     updatedAt: '2026-12-29T22:04:00Z',
     alert: { severity: 'critical', message: 'Battery critically low' },
   };

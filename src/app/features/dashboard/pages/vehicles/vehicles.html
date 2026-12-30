@@ -1,7 +1,17 @@
 <section class="vehicles-page" aria-labelledby="vehicles-title">
-  <h1 id="vehicles-title">Vehicles</h1>
+  <header class="vehicles-header">
+    <div>
+      <h1 id="vehicles-title">Vehicles</h1>
+      <p>Search and monitor your fleet.</p>
+    </div>
+    @if (vehicleStore.status() === 'loaded') {
+      <span class="vehicle-count" aria-live="polite">
+        {{ filteredVehicles().length }} of {{ vehicleStore.vehicles().length }} vehicles
+      </span>
+    }
+  </header>
 
-  @if (vehicleStore.status() === 'loading') {
+  @if (vehicleStore.status() === 'idle' || vehicleStore.status() === 'loading') {
     <app-loading-state message="Loading vehicles..." />
   } @else if (vehicleStore.status() === 'error') {
     <app-error-state
@@ -9,20 +19,20 @@
       (retry)="retry()"
     />
   } @else {
-    <div class="row g-3 vehicle-filters" aria-label="Vehicle filters">
-      <mat-form-field appearance="outline" class="col-12 col-md-8 vehicle-filters__search">
-        <mat-label>Search</mat-label>
+    <div class="vehicle-filters" aria-label="Vehicle filters">
+      <mat-form-field appearance="outline" class="vehicle-filters__search">
+        <mat-label>Search vehicles</mat-label>
         <input
           matInput
           type="search"
           [value]="searchQuery()"
           (input)="updateSearch($event)"
-          aria-label="Search by code or plate"
+          aria-label="Search by vehicle code or plate"
           placeholder="Search code or plate"
         />
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="col-12 col-md-4 vehicle-filters__status">
+      <mat-form-field appearance="outline" class="vehicle-filters__status">
         <mat-label>Status</mat-label>
         <mat-select
           [value]="statusFilter()"
@@ -30,11 +40,9 @@
           aria-label="Filter by status"
         >
           <mat-option value="all">All statuses</mat-option>
-          <mat-option value="available">Available</mat-option>
-          <mat-option value="on_trip">On trip</mat-option>
-          <mat-option value="charging">Charging</mat-option>
-          <mat-option value="maintenance">Maintenance</mat-option>
-          <mat-option value="offline">Offline</mat-option>
+          @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ statusLabel(status) }}</mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </div>
@@ -42,80 +50,82 @@
     @if (filteredVehicles().length === 0) {
       <div class="vehicle-empty" role="status">
         <p>No vehicles match your search and status filter.</p>
-        <button matButton="text" type="button" (click)="searchQuery.set(''); statusFilter.set('all')">
+        <button
+          matButton="text"
+          type="button"
+          (click)="searchQuery.set(''); statusFilter.set('all')"
+        >
           Clear filters
         </button>
       </div>
     } @else {
-      <div class="vehicle-mobile d-md-none" aria-label="Vehicle list">
-        @for (vehicle of filteredVehicles(); track vehicle.id) {
-          <article class="vehicle-card">
-            <div class="vehicle-card__header">
-              <a [routerLink]="['/dashboard/vehicles', vehicle.id]">{{ vehicle.code }}</a>
-              <span class="status-label" [attr.data-status]="vehicle.status">
-                {{ statusLabel(vehicle.status) }}
+      <div
+        class="vehicle-table-wrap"
+        role="region"
+        aria-label="Vehicle results. Scroll horizontally to view all columns."
+        tabindex="0"
+      >
+        <table mat-table [dataSource]="filteredVehicles()" class="vehicle-table" aria-label="Vehicles">
+          <ng-container matColumnDef="code">
+            <th mat-header-cell *matHeaderCellDef scope="col">Code</th>
+            <td mat-cell *matCellDef="let vehicle">
+              <span class="vehicle-code">
+                  <a
+                    [routerLink]="['/dashboard/vehicles', vehicle.id]"
+                    (click)="$event.stopPropagation()"
+                  >
+                    {{ vehicle.code }}
+                  </a>
               </span>
-            </div>
-            <dl class="vehicle-card__details">
-              <div>
-                <dt>Plate</dt>
-                <dd>{{ vehicle.plate }}</dd>
-              </div>
-              <div>
-                <dt>Battery</dt>
-                <dd>
-                  <span [class.alert-warning]="vehicle.alert?.severity === 'warning'" [class.alert-critical]="vehicle.alert?.severity === 'critical'">
-                    {{ vehicle.batteryLevel }}%
-                  </span>
-                  @if (vehicle.alert) {
-                    <span class="battery-alert">{{ vehicle.alert.severity === 'critical' ? 'Critical' : 'Warning' }}</span>
-                  }
-                </dd>
-              </div>
-              <div>
-                <dt>Zone</dt>
-                <dd>{{ vehicle.zone }}</dd>
-              </div>
-            </dl>
-          </article>
-        }
-      </div>
+            </td>
+          </ng-container>
 
-      <div class="vehicle-table-wrap d-none d-md-block">
-        <table class="table vehicle-table">
-          <thead>
-            <tr>
-              <th scope="col">Code</th>
-              <th scope="col">Plate</th>
-              <th scope="col">Status</th>
-              <th scope="col">Battery</th>
-              <th scope="col">Zone</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (vehicle of filteredVehicles(); track vehicle.id) {
-              <tr>
-                <td>
-                  <a [routerLink]="['/dashboard/vehicles', vehicle.id]">{{ vehicle.code }}</a>
-                </td>
-                <td>{{ vehicle.plate }}</td>
-                <td>
-                  <span class="status-label" [attr.data-status]="vehicle.status">
-                    {{ statusLabel(vehicle.status) }}
-                  </span>
-                </td>
-                <td>
-                  <span [class.alert-warning]="vehicle.alert?.severity === 'warning'" [class.alert-critical]="vehicle.alert?.severity === 'critical'">
-                    {{ vehicle.batteryLevel }}%
-                  </span>
-                  @if (vehicle.alert) {
-                    <span class="battery-alert">{{ vehicle.alert.severity === 'critical' ? 'Critical' : 'Warning' }}</span>
-                  }
-                </td>
-                <td>{{ vehicle.zone }}</td>
-              </tr>
-            }
-          </tbody>
+          <ng-container matColumnDef="plate">
+            <th mat-header-cell *matHeaderCellDef scope="col">Plate</th>
+            <td mat-cell *matCellDef="let vehicle">{{ vehicle.plate }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef scope="col">Status</th>
+            <td mat-cell *matCellDef="let vehicle">
+              <span class="status-badge-cell">
+                <span
+                  [class]="'status-badge status-badge--' + vehicle.status"
+                >
+                  {{ statusLabel(vehicle.status) }}
+                </span>
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="battery">
+            <th mat-header-cell *matHeaderCellDef scope="col">Battery</th>
+            <td mat-cell *matCellDef="let vehicle">
+              <span
+                [class.alert-warning]="vehicle.alert?.severity === 'warning'"
+                [class.alert-critical]="vehicle.alert?.severity === 'critical'"
+              >
+                {{ vehicle.batteryLevel }}%
+              </span>
+              @if (vehicle.alert) {
+                <span class="battery-alert">
+                  {{ vehicle.alert.severity === 'critical' ? 'Critical' : 'Warning' }}
+                </span>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="zone">
+            <th mat-header-cell *matHeaderCellDef scope="col">Zone</th>
+            <td mat-cell *matCellDef="let vehicle">{{ vehicle.zone }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            (click)="openVehicleDetails(row)"
+          ></tr>
         </table>
       </div>
     }

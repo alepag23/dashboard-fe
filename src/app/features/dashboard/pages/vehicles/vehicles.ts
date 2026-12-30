@@ -3,10 +3,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { RouterLink } from '@angular/router';
+import { MatTableModule } from '@angular/material/table';
+import { Router, RouterLink } from '@angular/router';
 import { ErrorState } from '../../../../shared/components/error-state/error-state';
 import { LoadingState } from '../../../../shared/components/loading-state/loading-state';
-import { Vehicle, VehicleStatus } from '../../../../shared/models/vehicle-model';
+import { Vehicle, VehicleStatus, VEHICLE_STATUS_LABELS } from '../../../../shared/models/vehicle-model';
 import { VehicleStore } from '../../../../core/stores/vehicle-store';
 
 @Component({
@@ -18,15 +19,25 @@ import { VehicleStore } from '../../../../core/stores/vehicle-store';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    MatTableModule,
     RouterLink,
   ],
   templateUrl: './vehicles.html',
   styleUrl: './vehicles.scss',
 })
 export class Vehicles implements OnInit {
+  private readonly router = inject(Router);
   protected readonly vehicleStore = inject(VehicleStore);
   protected readonly searchQuery = signal('');
   protected readonly statusFilter = signal<VehicleStatus | 'all'>('all');
+  protected readonly displayedColumns = ['code', 'plate', 'status', 'battery', 'zone'];
+  protected readonly statuses: readonly VehicleStatus[] = [
+    'available',
+    'on_trip',
+    'charging',
+    'maintenance',
+    'offline',
+  ];
 
   protected readonly filteredVehicles = computed(() => {
     const query = this.searchQuery().trim().toLowerCase();
@@ -60,12 +71,14 @@ export class Vehicles implements OnInit {
   }
 
   protected statusLabel(status: VehicleStatus): string {
-    return {
-      available: 'Available',
-      on_trip: 'On trip',
-      charging: 'Charging',
-      maintenance: 'Maintenance',
-      offline: 'Offline',
-    }[status];
+    return VEHICLE_STATUS_LABELS[status];
+  }
+
+  protected openVehicleDetails(vehicle: Vehicle): void {
+    if (document.getSelection()?.toString().trim()) {
+      return;
+    }
+
+    void this.router.navigateByUrl(`/dashboard/vehicles/${encodeURIComponent(vehicle.id)}`);
   }
 }

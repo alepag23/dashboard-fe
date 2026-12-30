@@ -21,6 +21,10 @@
           <mat-icon matListItemIcon aria-hidden="true">directions_car</mat-icon>
           <span matListItemTitle>Vehicles</span>
         </a>
+        <a mat-list-item routerLink="/dashboard/map" routerLinkActive="active" (click)="closeNavigationOnMobile(navigationDrawer)">
+          <mat-icon matListItemIcon aria-hidden="true">map</mat-icon>
+          <span matListItemTitle>Map</span>
+        </a>
       </mat-nav-list>
     </nav>
 
@@ -38,7 +42,7 @@
         type="button"
         class="fleet-toolbar__menu"
         aria-label="Open navigation menu"
-        (click)="navigationDrawer.toggle()"
+        (click)="toggleNavigation()"
       >
         <mat-icon aria-hidden="true">menu</mat-icon>
       </button>

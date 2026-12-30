@@ -24,6 +24,7 @@ describe('App', () => {
     expect(dashboardRoute?.canActivate).toContain(authGuard);
     expect(dashboardRoute?.children?.map(route => route.path)).toEqual([
       '',
+      'map',
       'vehicles',
       'vehicles/:id',
     ]);

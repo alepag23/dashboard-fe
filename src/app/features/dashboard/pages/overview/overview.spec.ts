@@ -15,9 +15,9 @@ describe('Overview', () => {
   let errorSignal: ReturnType<typeof signal<string | null>>;
 
   const vehicles: Vehicle[] = [
-    { id: 'RT-014', code: 'RT-014', plate: 'W-1014', status: 'available', batteryLevel: 8, zone: 'West Hub', updatedAt: '2026-12-29T22:04:00Z', alert: { severity: 'critical', message: 'Battery critically low' } },
-    { id: 'RT-007', code: 'RT-007', plate: 'E-1007', status: 'on_trip', batteryLevel: 17, zone: 'East Route', updatedAt: '2026-12-29T22:18:00Z', alert: { severity: 'warning', message: 'Battery running low' } },
-    { id: 'RT-002', code: 'RT-002', plate: 'N-1002', status: 'charging', batteryLevel: 54, zone: 'North Charging', updatedAt: '2026-12-29T22:28:00Z', alert: null },
+    { id: 'RT-014', code: 'RT-014', plate: 'W-1014', status: 'available', batteryLevel: 8, zone: 'West Hub', latitude: 45.4642, longitude: 9.19, updatedAt: '2026-12-29T22:04:00Z', alert: { severity: 'critical', message: 'Battery critically low' } },
+    { id: 'RT-007', code: 'RT-007', plate: 'E-1007', status: 'on_trip', batteryLevel: 17, zone: 'East Route', latitude: 45.4721, longitude: 9.1887, updatedAt: '2026-12-29T22:18:00Z', alert: { severity: 'warning', message: 'Battery running low' } },
+    { id: 'RT-002', code: 'RT-002', plate: 'N-1002', status: 'charging', batteryLevel: 54, zone: 'North Charging', latitude: 45.4518, longitude: 9.1975, updatedAt: '2026-12-29T22:28:00Z', alert: null },
   ];
 
   beforeEach(async () => {

@@ -4,14 +4,14 @@
     Back to vehicles
   </a>
 
-  @if (vehicleStore.status() === 'loading' || vehicleStore.status() === 'idle') {
+  @if (loadStatus() === 'loading' || loadStatus() === 'idle') {
     <app-loading-state message="Loading vehicle" />
-  } @else if (vehicleStore.status() === 'error') {
+  } @else if (loadStatus() === 'error') {
     <app-error-state
-      [message]="vehicleStore.error() ?? 'Unable to load vehicle'"
+      [message]="errorMessage() ?? 'Unable to load vehicle'"
       (retry)="retry()"
     />
-  } @else if (vehicleStore.selectedVehicle(); as vehicle) {
+  } @else if (selectedVehicle(); as vehicle) {
     <h1 id="vehicle-detail-title">{{ vehicle.code }}</h1>
 
     @if (vehicle.alert; as alert) {
@@ -53,10 +53,10 @@
       </dd>
     </dl>
   } @else {
-    <div class="vehicle-detail-page__unknown" role="status">
+    <output class="vehicle-detail-page__unknown">
       <h1 id="vehicle-detail-title">Vehicle not found</h1>
       <p>No vehicle matches ID {{ vehicleId() }}.</p>
       <a matButton="filled" routerLink="/dashboard/vehicles">Back to vehicles</a>
-    </div>
+    </output>
   }
 </section>
