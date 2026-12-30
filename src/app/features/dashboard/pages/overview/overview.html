@@ -1,0 +1,99 @@
+<section class="overview-page" aria-labelledby="overview-title">
+  <h1 id="overview-title">Fleet overview</h1>
+
+  @if (vehicleStore.status() === 'loading' || vehicleStore.status() === 'idle') {
+    <app-loading-state message="Loading vehicles..." />
+  } @else if (vehicleStore.status() === 'error') {
+    <app-error-state
+      [message]="vehicleStore.error() ?? 'Unable to load vehicles'"
+      (retry)="retry()"
+    />
+  } @else {
+    <div class="overview-summary" aria-label="Fleet summary">
+      <p class="overview-summary__total">
+        <strong>{{ vehicleStore.vehicles().length }}</strong> vehicles
+      </p>
+      <p class="overview-summary__action">
+        <strong>{{ vehiclesNeedingAction().length }}</strong>
+        {{ vehiclesNeedingAction().length === 1 ? 'needs' : 'need' }} action
+      </p>
+    </div>
+
+    <div class="status-strip" aria-hidden="true">
+      @if (vehicleStore.vehicles().length > 0) {
+        <span class="status-strip__available" [style.flex]="statusCounts().available"></span>
+        <span class="status-strip__on-trip" [style.flex]="statusCounts().on_trip"></span>
+        <span class="status-strip__charging" [style.flex]="statusCounts().charging"></span>
+        <span class="status-strip__maintenance" [style.flex]="statusCounts().maintenance"></span>
+        <span class="status-strip__offline" [style.flex]="statusCounts().offline"></span>
+      }
+    </div>
+
+    <ul class="status-list" aria-label="Vehicle counts by status">
+      @for (status of statuses; track status) {
+        <li [attr.data-status]="status">
+          <span class="status-list__dot" aria-hidden="true"></span>
+          <span>{{ statusCounts()[status] }} {{ statusLabel(status) }}</span>
+        </li>
+      }
+    </ul>
+
+    <section class="needs-action" aria-labelledby="needs-action-title">
+      <h2 id="needs-action-title">Check now</h2>
+
+      @if (vehiclesNeedingAction().length === 0) {
+        <p class="needs-action__empty" role="status">No vehicles need action.</p>
+      } @else {
+        <div class="needs-action-mobile d-md-none" aria-label="Vehicles needing action">
+          @for (vehicle of vehiclesNeedingAction(); track vehicle.id) {
+            <article class="action-card">
+              <div class="action-card__header">
+                <a [routerLink]="['/dashboard/vehicles', vehicle.id]">{{ vehicle.code }}</a>
+                <span
+                  class="alert-label"
+                  [class.alert-warning]="vehicle.alert?.severity === 'warning'"
+                  [class.alert-critical]="vehicle.alert?.severity === 'critical'"
+                >
+                  {{ vehicle.alert?.severity === 'critical' ? 'Critical' : 'Warning' }}
+                </span>
+              </div>
+              <p>{{ vehicle.alert?.message }}</p>
+              <p class="action-card__zone">{{ vehicle.zone }}</p>
+            </article>
+          }
+        </div>
+
+        <div class="needs-action-table-wrap d-none d-md-block">
+          <table class="table needs-action-table">
+            <thead>
+              <tr>
+                <th scope="col">Vehicle</th>
+                <th scope="col">Alert</th>
+                <th scope="col">Zone</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (vehicle of vehiclesNeedingAction(); track vehicle.id) {
+                <tr>
+                  <td>
+                    <a [routerLink]="['/dashboard/vehicles', vehicle.id]">{{ vehicle.code }}</a>
+                  </td>
+                  <td>
+                    <span
+                      [class.alert-warning]="vehicle.alert?.severity === 'warning'"
+                      [class.alert-critical]="vehicle.alert?.severity === 'critical'"
+                    >
+                      {{ vehicle.alert?.severity === 'critical' ? 'Critical' : 'Warning' }}:
+                      {{ vehicle.alert?.message }}
+                    </span>
+                  </td>
+                  <td>{{ vehicle.zone }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</section>
