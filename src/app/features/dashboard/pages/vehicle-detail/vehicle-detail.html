@@ -4,5 +4,59 @@
     Back to vehicles
   </a>
 
-  <h1 id="vehicle-detail-title">Vehicle {{ vehicleId() }}</h1>
+  @if (vehicleStore.status() === 'loading' || vehicleStore.status() === 'idle') {
+    <app-loading-state message="Loading vehicle" />
+  } @else if (vehicleStore.status() === 'error') {
+    <app-error-state
+      [message]="vehicleStore.error() ?? 'Unable to load vehicle'"
+      (retry)="retry()"
+    />
+  } @else if (vehicleStore.selectedVehicle(); as vehicle) {
+    <h1 id="vehicle-detail-title">{{ vehicle.code }}</h1>
+
+    @if (vehicle.alert; as alert) {
+      <p class="vehicle-detail-page__alert" [class.vehicle-detail-page__alert--critical]="alert.severity === 'critical'">
+        <strong>{{ alert.severity === 'critical' ? 'Critical' : 'Warning' }}:</strong>
+        {{ alert.message }}
+        <span class="vehicle-detail-page__alert-context">Battery {{ vehicle.batteryLevel }}%.</span>
+      </p>
+    } @else {
+      <p class="vehicle-detail-page__alert vehicle-detail-page__alert--clear">
+        <strong>No active alerts</strong>
+      </p>
+    }
+
+    <dl class="vehicle-detail-page__details">
+      <dt>Status</dt>
+      <dd>{{ statusLabel(vehicle.status) }}</dd>
+      <dt>Plate</dt>
+      <dd>{{ vehicle.plate }}</dd>
+      <dt>Battery</dt>
+      <dd>
+        <meter
+          min="0"
+          max="100"
+          [attr.low]="20"
+          [attr.high]="100"
+          [attr.optimum]="100"
+          [attr.value]="vehicle.batteryLevel"
+        ></meter>
+        {{ vehicle.batteryLevel }}%
+      </dd>
+      <dt>Zone</dt>
+      <dd>{{ vehicle.zone }}</dd>
+      <dt>Updated</dt>
+      <dd>
+        <time [attr.datetime]="vehicle.updatedAt">
+          {{ relativeTime(vehicle.updatedAt) }} · {{ exactDate(vehicle.updatedAt) }}
+        </time>
+      </dd>
+    </dl>
+  } @else {
+    <div class="vehicle-detail-page__unknown" role="status">
+      <h1 id="vehicle-detail-title">Vehicle not found</h1>
+      <p>No vehicle matches ID {{ vehicleId() }}.</p>
+      <a matButton="filled" routerLink="/dashboard/vehicles">Back to vehicles</a>
+    </div>
+  }
 </section>
