@@ -96,6 +96,55 @@ describe('VehicleDetail', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Loading vehicle');
   });
 
+  it('renders warning and clear alert states', () => {
+    statusSignal.set('loaded');
+    selectedVehicleSignal.set({
+      ...vehicle,
+      batteryLevel: 17,
+      alert: { severity: 'warning', message: 'Battery running low' },
+    });
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Warning');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Battery running low');
+
+    selectedVehicleSignal.set({ ...vehicle, alert: null });
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('No active alerts');
+  });
+
+  it('formats all supported vehicle statuses', () => {
+    const component = fixture.componentInstance;
+
+    expect(component['statusLabel']('available')).toBe('Available');
+    expect(component['statusLabel']('on_trip')).toBe('On trip');
+    expect(component['statusLabel']('charging')).toBe('Charging');
+    expect(component['statusLabel']('maintenance')).toBe('Maintenance');
+    expect(component['statusLabel']('offline')).toBe('Offline');
+  });
+
+  it('formats relative time across minute, hour, day, future, and invalid values', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-30T12:00:00Z'));
+    const relativeTime = fixture.componentInstance['relativeTime'].bind(fixture.componentInstance);
+
+    expect(relativeTime('2026-12-30T11:59:30Z')).toBe('Just now');
+    expect(relativeTime('2026-12-30T11:59:00Z')).toBe('1 minute ago');
+    expect(relativeTime('2026-12-30T11:58:00Z')).toBe('2 minutes ago');
+    expect(relativeTime('2026-12-30T11:00:00Z')).toBe('1 hour ago');
+    expect(relativeTime('2026-12-30T10:00:00Z')).toBe('2 hours ago');
+    expect(relativeTime('2026-12-29T12:00:00Z')).toBe('1 day ago');
+    expect(relativeTime('2026-12-28T12:00:00Z')).toBe('2 days ago');
+    expect(relativeTime('2026-12-30T12:01:00Z')).toBe('Just now');
+    expect(relativeTime('not-a-date')).toBe('Unknown time');
+
+    vi.useRealTimers();
+  });
+
+  it('returns the original update value when the exact date is invalid', () => {
+    expect(fixture.componentInstance['exactDate']('not-a-date')).toBe('not-a-date');
+  });
+
   it('shows error state and retries loading', () => {
     statusSignal.set('error');
     errorSignal.set('Unable to load vehicle');

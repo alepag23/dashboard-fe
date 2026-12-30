@@ -2,9 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { MatSidenav } from '@angular/material/sidenav';
-import { BreakpointObserver } from '@angular/cdk/layout';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { vi } from 'vitest';
-import { of } from 'rxjs';
+import { Subject } from 'rxjs';
 
 import { Dashboard } from './dashboard';
 import { AuthStore } from '../../core/stores/auth-store';
@@ -13,8 +13,10 @@ describe('Dashboard', () => {
   let component: Dashboard;
   let fixture: ComponentFixture<Dashboard>;
   const authStore = { logout: vi.fn() };
+  let breakpointState: Subject<BreakpointState>;
 
   beforeEach(async () => {
+    breakpointState = new Subject<BreakpointState>();
     await TestBed.configureTestingModule({
       imports: [Dashboard],
       providers: [
@@ -23,7 +25,7 @@ describe('Dashboard', () => {
         {
           provide: BreakpointObserver,
           useValue: {
-            observe: () => of({ matches: true, breakpoints: {} }),
+            observe: () => breakpointState.asObservable(),
           },
         },
       ],
@@ -31,6 +33,7 @@ describe('Dashboard', () => {
 
     fixture = TestBed.createComponent(Dashboard);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
@@ -54,6 +57,30 @@ describe('Dashboard', () => {
     const drawer = fixture.debugElement.query(By.directive(MatSidenav)).componentInstance as MatSidenav;
     expect(drawer.mode).toBe('over');
     expect(drawer.opened).toBe(false);
+  });
+
+  it('uses an open side drawer on desktop', () => {
+    breakpointState.next({ matches: false, breakpoints: {} });
+    fixture.detectChanges();
+
+    const drawer = fixture.debugElement.query(By.directive(MatSidenav)).componentInstance as MatSidenav;
+    expect(drawer.mode).toBe('side');
+    expect(drawer.opened).toBe(true);
+
+    component.closeNavigationOnMobile(drawer);
+    expect(drawer.opened).toBe(true);
+  });
+
+  it('opens the mobile navigation from the toolbar menu button', () => {
+    const drawer = fixture.debugElement.query(By.directive(MatSidenav)).componentInstance as MatSidenav;
+    const menuButton = fixture.nativeElement.querySelector(
+      'button[aria-label="Open navigation menu"]',
+    ) as HTMLButtonElement;
+
+    menuButton.click();
+    fixture.detectChanges();
+
+    expect(drawer.opened).toBe(true);
   });
 
   it('logout delegates to the existing auth store', () => {
